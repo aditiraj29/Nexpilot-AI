@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# nextjs
+.next/
+
+# python
+venv/
+__pycache__/
+
+# env
+.env
+
+# database
+*.db
+
+# build
+dist/
+
+# misc
+.DS_Store

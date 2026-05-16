@@ -1,0 +1,20 @@
+# backend/main.py
+from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
+from openai import OpenAI
+import os
+
+app = FastAPI()
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+@app.post("/chat")
+async def chat(body: dict):
+    def stream():
+        for chunk in client.chat.completions.create(
+            model="gpt-4o",
+            messages=[{"role": "user", "content": body["message"]}],
+            stream=True,
+        ):
+            delta = chunk.choices[0].delta.content or ""
+            yield f"data: {delta}\n\n"
+    return StreamingResponse(stream(), media_type="text/event-stream")
