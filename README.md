@@ -1,12 +1,14 @@
 # NexPilot AI — Multi-Agent Autonomous Workspace
 
 An advanced AI workspace platform where autonomous agents collaborate to summarize documents, schedule tasks, answer emails, generate reports, and manage workflows.
+# Live Demo
 
+https://nexpilot-ai.vercel.app/
 ## Tech Stack
 
 **Frontend:** Next.js 16 · TypeScript · Tailwind CSS  
 **Backend:** FastAPI · Python 3.12  
-**AI:** Google Gemini 2.5 Flash · OpenAI GPT-4o  
+**AI:** Google Gemini 2.5 Flash 
 **Agents:** LangChain · CrewAI  
 **Storage:** PostgreSQL · Redis · ChromaDB / Pinecone  
 
@@ -48,11 +50,73 @@ OPENAI_API_KEY=your_key_here   # optional
 uvicorn main:app --reload --port 8000
 ```
 
+
+
+# System Architecture
+
+```text
+Frontend (Next.js)
+        |
+        v
+FastAPI Backend APIs
+        |
+-----------------------------------
+|          |          |            |
+Auth      AI       Database      RAG
+System   Services     Layer    Pipeline
+        |
+   Multi-Agent System
+```
+
+
+
 ### Demo Login
 - Email: `demo@nexpilot.ai`
 - Password: `demo123`
 
-## Deployment
+# API Documentation
 
-- **Frontend:** Vercel — connect GitHub repo, set root directory to `frontend/`
-- **Backend:** Railway / Render — set `GEMINI_API_KEY` env var in dashboard
+FastAPI Swagger Docs:
+
+```text
+http://127.0.0.1:8000/docs
+
+
+# Folder Structure
+
+```text
+nexpilot-ai/
+│
+├── backend/
+│   ├── venv/
+│   ├── __pycache__/
+│   ├── .env
+│   ├── .env.example
+│   ├── main.py
+│   ├── requirements.txt
+│   └── FastAPI/
+│
+├── frontend/
+│   ├── .next/
+│   ├── node_modules/
+│   ├── app/
+│   ├── components/
+│   ├── dashboard/
+│   ├── login/
+│   ├── signup/
+│   ├── public/
+│   ├── .env.local
+│   ├── package.json
+│   ├── next.config.ts
+│   ├── tsconfig.json
+│   └── README.md
+│
+├── docs/
+├── .gitignore
+└── README.md
+```
+
+
+# License
+
+MIT 
